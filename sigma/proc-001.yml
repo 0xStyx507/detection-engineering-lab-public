@@ -1,0 +1,19 @@
+{
+  "title": "LAB - Proceso hijo fuera de la linea base ficticia",
+  "id": "29b90e9a-ab6d-4e1c-91ac-3764b37c88e3",
+  "status": "experimental",
+  "description": "Borrador local. Un iniciador ficticio registra una imagen que no consta en su linea base.",
+  "logsource": {"category": "process_creation", "product": "windows"},
+  "detection": {
+    "selection": {
+      "ParentImage": "C:\\Lab\\launcher-demo.exe",
+      "Image|startswith": "C:\\Lab\\"
+    },
+    "filter_approved": {
+      "Image": ["C:\\Lab\\editor-demo.exe", "C:\\Lab\\viewer-demo.exe"]
+    },
+    "condition": "selection and not filter_approved"
+  },
+  "falsepositives": ["Actualizacion legitima de la linea base ficticia."],
+  "level": "medium"
+}

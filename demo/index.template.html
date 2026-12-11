@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora alertas defensivas generadas por un laboratorio de Python con eventos ficticios.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Detection Engineering Lab · Demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="frame"><span class="signal" aria-hidden="true">◎</span> Detection Engineering Lab <span class="badge">Demo sintética</span></div></header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="hero">
+      <p class="eyebrow">LABORATORIO DEFENSIVO · PYTHON</p>
+      <h1 id="hero">De un evento a una alerta</h1>
+      <p>Explora qué observó cada regla, qué evidencia la activó y qué conviene comprobar antes de abrir una investigación.</p>
+      <p class="note">Resultados generados con datos ficticios. Esta página no ejecuta reglas ni se conecta a sistemas.</p>
+    </section>
+    <section class="panel" aria-labelledby="choose">
+      <div class="controls">
+        <div>
+          <h2 id="choose">Elige un escenario</h2>
+          <div class="scenarios" role="group" aria-label="Escenarios de demostración">
+            <button type="button" data-scenario="base" aria-pressed="true">Seis reglas</button>
+            <button type="button" data-scenario="adapted" aria-pressed="false">Fuentes de ejemplo</button>
+          </div>
+        </div>
+        <label for="filter">Filtrar por regla
+          <select id="filter"><option value="">Todas las reglas</option></select>
+        </label>
+      </div>
+      <p id="context" class="context"></p>
+      <p id="count" class="counter" role="status" aria-live="polite"></p>
+      <div id="results"></div>
+      <noscript><p class="note">Activa JavaScript para explorar la evidencia simulada.</p></noscript>
+    </section>
+    <footer>Prototipo offline · Una alerta indica qué revisar, no confirma un incidente.</footer>
+  </main>
+  <template id="alert-card">
+    <details>
+      <summary><span class="rule"></span><span class="title"></span><span class="open-hint" aria-hidden="true">+</span></summary>
+      <div class="details">
+        <p class="why"></p>
+        <p><strong>Qué revisar:</strong> <span class="review"></span></p>
+        <div class="evidence">
+          <table><caption>Eventos de evidencia</caption><thead><tr><th scope="col">Evento</th><th scope="col">Fecha y hora (UTC)</th><th scope="col">Observación</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </details>
+  </template>
+  <script id="demo-data" type="application/json"><!-- DEMO_DATA --></script>
+</body>
+</html>

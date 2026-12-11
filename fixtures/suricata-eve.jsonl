@@ -1,0 +1,2 @@
+{"event_id":"eve-001","scope":"lab-a","synthetic":true,"record":{"timestamp":"2026-01-01T12:17:00.000000+0000","event_type":"flow","src_ip":"192.0.2.10","dest_ip":"203.0.113.30","flow":{"state":"established","pkts_toserver":3,"pkts_toclient":2}}}
+{"event_id":"eve-002","scope":"lab-a","synthetic":true,"record":{"timestamp":"2026-01-01T12:18:00.000000+0000","event_type":"flow","src_ip":"192.0.2.10","dest_ip":"198.51.100.20","flow":{"state":"established","pkts_toserver":3,"pkts_toclient":2}}}

@@ -1,0 +1,6 @@
+{"event_id":"sample-001","timestamp":"2026-01-01T12:00:00Z","scope":"lab-a","account":"demo-ana","outcome":"failure","synthetic":true}
+{"event_id":"sample-002","timestamp":"2026-01-01T12:02:00Z","scope":"lab-a","account":"demo-ana","outcome":"failure","synthetic":true}
+{"event_id":"sample-003","timestamp":"2026-01-01T12:04:00Z","scope":"lab-a","account":"demo-ana","outcome":"failure","synthetic":true}
+{"event_id":"sample-004","timestamp":"2026-01-01T12:06:00Z","scope":"lab-a","account":"demo-ana","outcome":"success","synthetic":true}
+{"event_id":"sample-005","timestamp":"2026-01-01T12:07:00Z","scope":"lab-a","account":"demo-luis","outcome":"failure","synthetic":true}
+{"event_id":"sample-006","timestamp":"2026-01-01T12:08:00Z","scope":"lab-a","account":"demo-luis","outcome":"success","synthetic":true}
