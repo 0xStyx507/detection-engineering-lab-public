@@ -1,0 +1,19 @@
+services:
+  floci:
+    image: floci/floci:1.6.0@sha256:195b29ab66504a377114607dab52093ca412cbbeb067e476d58e5a01002ad385
+    environment:
+      FLOCI_DEFAULT_REGION: us-east-1
+    volumes:
+      - floci_data:/app/data
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS --noproxy "*" http://127.0.0.1:4566/_floci/health >/dev/null']
+      interval: 4s
+      timeout: 3s
+      retries: 24
+
+networks:
+  default:
+    internal: true
+
+volumes:
+  floci_data:
