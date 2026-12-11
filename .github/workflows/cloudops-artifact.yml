@@ -1,0 +1,39 @@
+name: CloudOps artifact (Floci)
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - ".github/workflows/cloudops-artifact.yml"
+      - "labs/floci-artifact/**"
+      - "detection_lab/**"
+      - "demo/**"
+      - "fixtures/**"
+      - "tests/test_bundle.py"
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/cloudops-artifact.yml"
+      - "labs/floci-artifact/**"
+      - "detection_lab/**"
+      - "demo/**"
+      - "fixtures/**"
+      - "tests/test_bundle.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests -v
+      - name: Verify Floci S3 artifact rollback and synthetic Logs markers
+        run: bash labs/floci-artifact/run.sh

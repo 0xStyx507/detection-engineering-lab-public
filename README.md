@@ -18,3 +18,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory build-demo
 El escenario principal procesa **16 eventos y 6 alertas**. El escenario con muestras de Wazuh/Sysmon y Suricata EVE procesa **10 eventos y 3 alertas**. El [catálogo de reglas](docs/RULES.md) describe casos positivos y negativos; la [guía de adaptadores](docs/ADAPTERS.md) explica cómo reproducir el segundo escenario.
 
 La entrada está marcada expresamente como sintética. El laboratorio no recolecta registros reales ni activa acciones en infraestructura. La regla Sigma incluida es un borrador con prueba de paridad local, no una regla validada en producción.
+
+## CloudOps local: rollback de un artefacto estático
+
+El [laboratorio de Floci](labs/floci-artifact/) empaqueta la demo, verifica su SHA-256 en S3 emulado y restaura exactamente los bytes del respaldo tras introducir un objeto inválido. CloudWatch Logs emulado confirma las tres fases. No usa AWS ni cambia la demo publicada.
