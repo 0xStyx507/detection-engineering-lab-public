@@ -8,7 +8,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from .demo import export_demo
 
-ASSETS = ("demo.css", "demo.js", "index.html")
+ASSETS = ("demo.css", "demo.js", "index.html", "portal-hellheim.svg")
 ARCHIVE = "demo.zip"
 MANIFEST = "SHA256SUMS"
 
