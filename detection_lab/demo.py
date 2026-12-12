@@ -62,7 +62,7 @@ def export_demo(target: Path) -> None:
     if layout.count(marker) != 1:
         raise ValueError("La plantilla debe tener un único marcador de datos.")
     (target / "index.html").write_text(layout.replace(marker, data), encoding="utf-8")
-    for name in ("demo.css", "demo.js"):
+    for name in ("demo.css", "demo.js", "portal-hellheim.svg"):
         shutil.copyfile(source / name, target / name)
 
 
