@@ -3,7 +3,7 @@
 body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 .frame{width:min(100% - 2.5rem,66rem);margin-inline:auto}
 .top{border-bottom:1px solid var(--line);padding:1rem 0;font-weight:750}
-.signal{color:var(--accent);margin-right:.5rem}
+.signal{vertical-align:middle;margin-right:.5rem}
 .badge{display:inline-block;margin-left:.75rem;border:1px solid var(--line);border-radius:20px;padding:0 .7rem;color:var(--gold);font-size:.875rem;font-weight:600}
 .intro{padding:clamp(2.5rem,7vw,5rem) 0 1.9rem}
 .eyebrow{color:var(--accent);font-size:.9rem;letter-spacing:.1em;font-weight:750;margin:0}
