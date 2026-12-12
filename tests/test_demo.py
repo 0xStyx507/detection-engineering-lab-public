@@ -29,9 +29,11 @@ class DemoTests(unittest.TestCase):
             export_demo(path)
             again = {p.name: p.read_bytes() for p in path.iterdir()}
         self.assertEqual(first, again)
-        self.assertEqual(set(first), {"index.html", "demo.css", "demo.js"})
+        self.assertEqual(set(first), {"index.html", "demo.css", "demo.js", "portal-hellheim.svg"})
         html = first["index.html"].decode("utf-8")
         self.assertIn("Resultados generados con datos ficticios", html)
+        self.assertIn('href="./portal-hellheim.svg"', html)
+        self.assertIn(b"<svg", first["portal-hellheim.svg"])
         self.assertIn("connect-src 'none'", html)
         self.assertNotIn("DEMO_DATA", html)
         self.assertNotIn("192.0.2.10", html)
